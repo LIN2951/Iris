@@ -990,7 +990,7 @@ async function requestChatReply(threadKey=key(),mode='normal'){if(window.IrisNov
      const liveUserIndex=thread.indexOf(targetUser);if(liveUserIndex<0||!ownsReply())break;
      if(!replyWasOffline&&replyRole?.chatSettings?.blocked){replyMessage.deliveryFailed=true;replyMessage.deliveryFailedAt=Date.now()}
      let insertAt=liveUserIndex+1;while(insertAt<thread.length&&!thread[insertAt].mine&&thread[insertAt].type!=='call-summary')insertAt++;
-     const committedReply=replyMessage;thread.splice(insertAt,0,committedReply);if(replyWasOffline&&!offlineReplyStartMessage)offlineReplyStartMessage=committedReply;
+     const committedReply=replyMessage;thread.splice(insertAt,0,committedReply);if(!replyWasOffline)window.IrisAutoAvatar?.onRoleReply(replyRole,committedReply);if(replyWasOffline&&!offlineReplyStartMessage)offlineReplyStartMessage=committedReply;
      storedVersions[storedVersions.length-1]=cloneReplyMessages(generated.slice(0,replyIndex+1));
      try{if(!window.IrisStorage?.save)throw Error('本地存储不可用');await window.IrisStorage.save(state)}catch(error){toast('这条回复暂未保存，请勿关闭页面，请先导出备份。'+(error.message||''));return}
      if(!ownsReply())return;render();
