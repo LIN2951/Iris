@@ -153,6 +153,46 @@ function drawCharacterEditor(index) {
     if(identity&&fields){const top=document.createElement('div');top.className='ng-profile-editor-top';identity.before(top);top.append(identity,fields);if(details)top.after(details)}
   }
   bindCharacterClose();refreshCharacterPortrait();
+  // Per-character portrait album: images are stored with the character record and
+  // therefore follow the existing IndexedDB/media backup path.
+  const portraitAlbum=document.createElement('section');
+  portraitAlbum.className='iris-portrait-album';
+  portraitAlbum.style.cssText='margin:12px 0 18px;padding:14px;border:1px solid var(--line,rgba(128,128,128,.25));border-radius:16px;';
+  portraitAlbum.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><strong>头像相册</strong><button type="button" class="iris-album-add">＋ 添加头像</button></div><p style="margin:6px 0 10px;font-size:12px;opacity:.65">为这个角色保存多张头像，点击缩略图即可切换当前头像。</p><input class="iris-album-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden><div class="iris-album-grid" style="display:flex;flex-wrap:wrap;gap:9px"></div><p class="iris-album-status" role="status" style="font-size:12px;opacity:.7;margin:8px 0 0"></p>';
+  const identitySection=form.querySelector('.profile-identity');
+  if(identitySection)identitySection.after(portraitAlbum);
+  const albumInput=portraitAlbum.querySelector('.iris-album-file'),albumGrid=portraitAlbum.querySelector('.iris-album-grid'),albumStatus=portraitAlbum.querySelector('.iris-album-status');
+  const paintAlbum=()=>{
+    const pool=Array.isArray(c.avatarPool)?c.avatarPool:[];
+    albumGrid.replaceChildren();
+    pool.forEach((src,avatarIndex)=>{
+      const tile=document.createElement('div');tile.style.cssText='position:relative;width:58px;height:58px';
+      const pick=document.createElement('button');pick.type='button';pick.title=avatarIndex===0?'头像 '+(avatarIndex+1):'切换到头像 '+(avatarIndex+1);pick.setAttribute('aria-label',pick.title);pick.style.cssText='width:58px;height:58px;padding:2px;border-radius:50%;overflow:hidden;border:2px solid '+(c.avatar===src?'var(--accent,#888)':'transparent')+';background:transparent';
+      const image=document.createElement('img');image.src=src;image.alt='';image.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%';pick.append(image);pick.onclick=()=>{c.avatar=src;refreshCharacterPortrait();paintAlbum()};tile.append(pick);
+      const remove=document.createElement('button');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','删除这张头像');remove.style.cssText='position:absolute;right:-3px;top:-5px;width:20px;height:20px;border:0;border-radius:50%;background:var(--surface,#333);color:var(--text,#fff);line-height:18px;padding:0';remove.onclick=()=>{c.avatarPool.splice(avatarIndex,1);if(c.avatar===src)c.avatar=c.avatarPool[0]||'';refreshCharacterPortrait();paintAlbum()};tile.append(remove);albumGrid.append(tile);
+    });
+    if(!pool.length){const empty=document.createElement('span');empty.textContent='还没有备用头像';empty.style.cssText='font-size:12px;opacity:.55;padding:8px 0';albumGrid.append(empty)}
+  };
+  portraitAlbum.querySelector('.iris-album-add').onclick=()=>albumInput.click();
+  albumInput.onchange=async event=>{
+    const files=Array.from(event.target.files||[]);event.target.value='';
+    if(!files.length)return;
+    const valid=files.filter(file=>/^image\/(png|jpeg|webp|gif)$/.test(file.type)&&file.size<=12*1024*1024);
+    if(!valid.length){albumStatus.textContent='请选择小于 12 MB 的 PNG、JPG、WEBP 或 GIF 图片';return}
+    albumStatus.textContent='正在导入 '+valid.length+' 张头像…';
+    const session=characterDrafts;
+    try{
+      const imported=await Promise.all(valid.map(file=>CharacterImport.portrait(file)));
+      if(characterDrafts!==session)return;
+      c.avatarPool=Array.isArray(c.avatarPool)?c.avatarPool:[];
+      for(const src of imported)if(!c.avatarPool.includes(src))c.avatarPool.push(src);
+      if(!c.avatar)c.avatar=imported[0];
+      refreshCharacterPortrait();paintAlbum();albumStatus.textContent='已保存到角色头像相册；点击“保存资料”或确认使用后生效。';
+    }catch{albumStatus.textContent='部分图片导入失败，请检查图片格式后重试'}
+  };
+  if(c.avatar&&!Array.isArray(c.avatarPool))c.avatarPool=[c.avatar];
+  else if(c.avatar&&Array.isArray(c.avatarPool)&&!c.avatarPool.includes(c.avatar))c.avatarPool.unshift(c.avatar);
+  paintAlbum();
   document.getElementById('characterBack').onclick=drawCharacterList;
   document.getElementById('previousCharacter').onclick=()=>{drawCharacterEditor(index-1);document.getElementById('nextCharacter').focus()};
   document.getElementById('nextCharacter').onclick=()=>{drawCharacterEditor(index+1);document.getElementById('previousCharacter').focus()};
