@@ -320,7 +320,7 @@ function enhanceChatSheet(panel,{appearance}={}){
  root.document.querySelector('#shade')?.classList.toggle('apple-chat-shade',enabled&&!panel.hidden);
 }
 let globalObserver=null,globalRefreshPending=false;
-const unifiedDialogSelector='.profile-dialog,.author-feedback-dialog,.author-notice-dialog,.release-notice-dialog,.gift-reaction-dialog,.iris-task-dialog,.iris-assistant-role-dialog,.travel-font-dialog,.extras-story-settings,.novel-offers-dialog,.novel-version-dialog,body>dialog.people-dialog,.earth-trip-dialog,.earth-ticket-dialog,.reading-copyright-welcome-card,.reading-identity-panel';
+const unifiedDialogSelector='.profile-dialog,.author-feedback-dialog,.release-notice-dialog,.gift-reaction-dialog,.iris-task-dialog,.iris-assistant-role-dialog,.travel-font-dialog,.extras-story-settings,.novel-offers-dialog,.novel-version-dialog,body>dialog.people-dialog,.earth-trip-dialog,.earth-ticket-dialog,.reading-copyright-welcome-card,.reading-identity-panel';
 const translatedTitles=new Map();
 const titleTranslations={'group chats':'群聊管理','my users':'用户管理','my little world':'用户资料','my characters':'角色管理','my little devil':'角色资料','Characters':'角色管理','Users':'用户管理','Edit Message':'编辑消息','Header Portraits':'顶栏头像','Bank Card':'银行卡','Gift':'礼物详情','Apply Appearance':'应用美化','Investment':'合作出资','Share Novel':'分享小说','Inner Voice':'心声','Together':'一起旅行'};
 function refreshGlobalSurfaces(){
