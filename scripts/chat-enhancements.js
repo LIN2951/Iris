@@ -48,4 +48,19 @@ if(input){
  form?.addEventListener('submit',()=>{const key=currentKey||draftKey();setTimeout(()=>{if(!input.value.trim())safeWrite(key,'')},1200)});
  window.addEventListener('pagehide',()=>{const key=currentKey||draftKey();safeWrite(key,input.value)});
 }
+
+window.IrisAutoAvatar = Object.freeze({
+  onRoleReply(role, message) {
+    if (!role || !message || message.mine || role.chatSettings?.autoAvatarChange !== true) return false;
+    const pool = Array.isArray(role.avatarPool) ? role.avatarPool.filter(src => typeof src === 'string' && src.trim()) : [];
+    const current = String(role.avatar || '');
+    if (current && !pool.includes(current)) pool.unshift(current);
+    if (pool.length < 2) return false;
+    const alternatives = pool.filter(src => src !== current);
+    if (!alternatives.length) return false;
+    role.avatarPool = pool;
+    role.avatar = alternatives[Math.floor(Math.random() * alternatives.length)];
+    return true;
+  }
+});
 })();
