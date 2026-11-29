@@ -6216,6 +6216,7 @@ $('#composer').onsubmit=e=>{e.preventDefault();submitMessage()};bindChatComposer
 Promise.resolve(window.IRIS_STYLES_READY).catch(()=>{}).then(async()=>{const startedAt=window.IRIS_BOOT_STARTED_AT||performance.now(),screen=document.getElementById('irisBootScreen'),images=[...document.querySelectorAll('#conversation img')].filter(image=>{const rect=image.getBoundingClientRect();return rect.bottom>0&&rect.top<innerHeight&&rect.width>0&&rect.height>0}),visibleImages=Promise.allSettled(images.map(image=>image.decode?image.decode():new Promise(resolve=>{image.addEventListener('load',resolve,{once:true});image.addEventListener('error',resolve,{once:true})}))),fonts=document.fonts?.ready||Promise.resolve();await Promise.race([Promise.all([visibleImages,fonts]),new Promise(resolve=>setTimeout(resolve,3500))]);await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));const remaining=Math.max(0,1500-(performance.now()-startedAt));setTimeout(()=>requestAnimationFrame(()=>{if(screen){screen.classList.add('is-ready');setTimeout(()=>{screen.remove();document.dispatchEvent(new Event('iris:boot-ready'))},280)}}),remaining)});
 
 function showAuthorNoticeOnFirstOpen(){
+ try{if(localStorage.getItem('iris-disable-author-notice-v1')==='yes')return}catch{}
  const dialog=$('#authorNoticeDialog');if(!dialog)return;
  try{if(localStorage.getItem('iris-author-notice-accepted-v1')==='yes')return}catch{}
  const pages=[
