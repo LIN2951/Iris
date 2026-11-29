@@ -1,6 +1,6 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.IrisMediaStorage=api})(typeof globalThis==='object'?globalThis:null,function(){
 'use strict';
-const FORMAT='iris-local-media',BUNDLE='iris-media-bundle',MIN_IMAGE=4096,IMAGE=/^data:image\/[a-z0-9.+-]+(?:;[^,]*)?,/i;
+const FORMAT='iris-local-media',BUNDLE='iris-media-bundle',MIN_IMAGE=4096,IMAGE=/^data:(?:image|audio)\/[a-z0-9.+-]+(?:;[^,]*)?,/i;
 const cache=new Map();let cacheBytes=0;
 async function identify(value){if(cache.has(value)){const item=cache.get(value);cache.delete(value);cache.set(value,item);return item}const bytes=new TextEncoder().encode(value),id=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes)),byte=>byte.toString(16).padStart(2,'0')).join(''),item={id,size:bytes.length};if(item.size<=8*1024*1024){cache.set(value,item);cacheBytes+=item.size;while(cacheBytes>8*1024*1024){const first=cache.keys().next().value;cacheBytes-=cache.get(first).size;cache.delete(first)}}return item}
 const digest=async value=>(await identify(value)).id;
