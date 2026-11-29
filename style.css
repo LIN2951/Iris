@@ -9277,4 +9277,21 @@ body[data-iris-appearance="apple"] #featureScreen.apple-business .perfumery-topb
 .chat-pinned-strip>div{display:flex;gap:6px;min-width:0;overflow:auto}
 .chat-pinned-item{display:flex;align-items:center;gap:5px;max-width:210px;padding:3px 7px;border:1px solid #e9e9e9;border-radius:999px;background:#fafafa}
 .chat-pinned-item button:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#555;font-size:10px}
-.chat-pinned-item button:last-child{color:#aaa;font-size:13px}
+.chat-pinned-item button:last-child{color:#aaa;font-size:13px}/* Iris r12: real voice recording and playback */
+.voice-recorder{display:flex;flex-direction:column;gap:12px}
+.voice-recorder-status{text-align:center;color:#777;font-size:12px}
+.voice-recorder-actions{display:flex;justify-content:center;gap:10px}
+.voice-recorder-actions button{padding:10px 15px;border:1px solid #e5e5e5;border-radius:999px;font-size:12px}
+.voice-recorder-actions button:first-child{background:#222;color:#fff}
+.voice-recorder-actions button:disabled{opacity:.35}
+.voice-recorder [data-voice-preview]{padding:10px;border:1px solid #eee;border-radius:10px}
+.voice-recorder [data-voice-preview] audio{width:100%;height:34px}
+.voice-recorder [data-voice-duration],.voice-recorder-hint{color:#999;font-size:10px}
+.voice-transcript-label{display:flex;flex-direction:column;gap:6px;color:#777;font-size:11px}
+.voice-transcript-label textarea{width:100%;padding:9px;border:1px solid #e8e8e8;border-radius:10px;background:transparent;color:inherit}
+.voice-recorder .primary{width:100%;padding:11px;border-radius:999px;background:#222;color:#fff}
+.voice-recorder .primary:disabled{opacity:.35}
+.voice-message-audio{display:none}
+.voice-message-card.is-playing .voice-wave i{animation:iris-voice-pulse .65s ease-in-out infinite alternate}
+.voice-message-card.is-playing .voice-wave i:nth-child(2n){animation-delay:.2s}
+@keyframes iris-voice-pulse{to{transform:scaleY(.45);opacity:.55}}
