@@ -9265,3 +9265,16 @@ body[data-iris-appearance="apple"] #featureScreen.apple-business .perfumery-curr
 body[data-iris-appearance="apple"] #featureScreen.apple-business .perfumery-topbar-user{
  top:0;
 }
+/* Iris r12: private chat search and pinning */
+.chat-search-button{width:32px;height:32px;display:grid;place-items:center;font-size:22px;font-weight:300;line-height:1}
+.chat-search-panel{display:flex;flex-direction:column;gap:10px;min-height:160px}
+.chat-search-panel input{width:100%;padding:11px 12px;border:1px solid #e7e7e7;border-radius:11px;background:transparent;color:inherit;font:inherit;font-size:13px}
+.chat-search-panel p,.chat-search-result small{margin:0;color:#999;font-size:10px}
+.chat-search-panel [data-chat-search-results]{display:flex;flex-direction:column;max-height:55vh;overflow:auto}
+.chat-search-result{display:flex;flex-direction:column;gap:5px;padding:11px 2px;border-bottom:1px solid #eee;text-align:left;color:inherit}
+.chat-search-result span{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.chat-pinned-strip{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;min-height:36px;padding:5px 12px;border-bottom:1px solid #e8e8e8;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);font-size:10px;color:#888}
+.chat-pinned-strip>div{display:flex;gap:6px;min-width:0;overflow:auto}
+.chat-pinned-item{display:flex;align-items:center;gap:5px;max-width:210px;padding:3px 7px;border:1px solid #e9e9e9;border-radius:999px;background:#fafafa}
+.chat-pinned-item button:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#555;font-size:10px}
+.chat-pinned-item button:last-child{color:#aaa;font-size:13px}
