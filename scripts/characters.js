@@ -158,10 +158,15 @@ function drawCharacterEditor(index) {
   const portraitAlbum=document.createElement('section');
   portraitAlbum.className='iris-portrait-album';
   portraitAlbum.style.cssText='margin:12px 0 18px;padding:14px;border:1px solid var(--line,rgba(128,128,128,.25));border-radius:16px;';
-  portraitAlbum.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><strong>头像相册</strong><button type="button" class="iris-album-add">＋ 添加头像</button></div><p style="margin:6px 0 10px;font-size:12px;opacity:.65">为这个角色保存多张头像，点击缩略图即可切换当前头像。</p><input class="iris-album-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden><div class="iris-album-grid" style="display:flex;flex-wrap:wrap;gap:9px"></div><p class="iris-album-status" role="status" style="font-size:12px;opacity:.7;margin:8px 0 0"></p>';
+  portraitAlbum.innerHTML='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><strong>头像相册</strong><button type="button" class="iris-album-add">＋ 添加头像</button></div><p style="margin:6px 0 10px;font-size:12px;opacity:.65">为这个角色保存多张头像，点击缩略图即可切换当前头像。</p><label style="display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13px"><input class="iris-auto-avatar-toggle" type="checkbox" ${c.chatSettings?.autoAvatarChange===true?'checked':''}>角色每次回复后自动更换头像</label><input class="iris-album-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden><div class="iris-album-grid" style="display:flex;flex-wrap:wrap;gap:9px"></div><p class="iris-album-status" role="status" style="font-size:12px;opacity:.7;margin:8px 0 0"></p>';
   const identitySection=form.querySelector('.profile-identity');
   if(identitySection)identitySection.after(portraitAlbum);
   const albumInput=portraitAlbum.querySelector('.iris-album-file'),albumGrid=portraitAlbum.querySelector('.iris-album-grid'),albumStatus=portraitAlbum.querySelector('.iris-album-status');
+  portraitAlbum.querySelector('.iris-auto-avatar-toggle').addEventListener('change',event=>{
+    c.chatSettings=c.chatSettings||{};
+    c.chatSettings.autoAvatarChange=event.target.checked;
+    albumStatus.textContent=event.target.checked?'已开启：角色每次发出新回复后会从头像相册随机切换。':'已关闭自动换头像。';
+  });
   const paintAlbum=()=>{
     const pool=Array.isArray(c.avatarPool)?c.avatarPool:[];
     albumGrid.replaceChildren();
